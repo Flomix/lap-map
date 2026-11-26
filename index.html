@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- LAP-Karte · © 2026 Flomix · Alle Rechte vorbehalten / All rights reserved -->
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAP-Karte – Gebietszuteilung</title>
+<link rel="stylesheet" href="app.min.css?v=2f82e88caf">
+</head>
+<body>
+<div class="app">
+<main class="stage">
+<div class="stage-inner">
+<div class="toolbar">
+<div class="brush" id="brush"></div>
+<label class="toggle"><input type="checkbox" id="origColors"> <span data-i18n="toggle.colors"></span></label>
+<button class="btn" id="undo" disabled data-i18n="undo" data-i18n-title="undo.title"></button>
+</div>
+<div class="mapbox">
+<svg id="map" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="map.label">
+<defs>
+<symbol id="i-plus" viewBox="0 0 16 16">
+<path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="#3cc25a" stroke="#0f3a1a" stroke-width="1.2" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-speed" viewBox="0 0 16 16">
+<g fill="none" stroke-linecap="round">
+<path d="M2.2 12.5a5.8 5.8 0 0 1 11.6 0" stroke="var(--halo)" stroke-width="4.2"/>
+<path d="M8 12.5L11.6 7.2" stroke="var(--halo)" stroke-width="4"/>
+<path d="M2.2 12.5a5.8 5.8 0 0 1 11.6 0" stroke="currentColor" stroke-width="2.2"/>
+<path d="M8 12.5L11.6 7.2" stroke="currentColor" stroke-width="2"/>
+</g>
+<circle cx="8" cy="12.5" r="1.9" fill="currentColor"/>
+</symbol>
+</defs>
+<g id="City-Areas">
+<path data-level="2" data-name="Copper Street" d="M297,0L297,109L372,109L372,139L420,139L420,27L453,27L453,0L297,0"/>
+<path data-level="1" data-name="Windmill Town" d="M177,0L177,89L236,89L236,109L297,109L297,0L177,0Z"/>
+<path data-level="2" data-name="Whitestone Town" d="M148,116L148,207L174,207L174,233L236,233L236,89L177,89L177,116L148,116Z"/>
+<path data-level="1" data-name="Gravel Slope" d="M91,0L91,138L148,138L148,116L177,116L177,0L91,0"/>
+<rect data-level="1" data-name="Old Oak" x="0" y="0" width="91" height="124"/>
+<path data-level="1" data-name="Opal Mine" d="M0,124L0,255L47,255L47,207L148,207L148,138L91,138L91,124L0,124Z"/>
+<path data-level="1" data-name="Redsoil Wastes" d="M47,207L47,255L86,255L86,324L114,324L114,304L186,304L186,233L174,233L174,207L47,207Z"/>
+<path data-level="1" data-name="Millstone Creek" d="M0,255L0,455L55,455L55,368L86,368L86,255L0,255Z"/>
+<path data-level="1" data-name="Fox Den" d="M0,455L0,579L80,579L80,550L101,550L101,455L0,455"/>
+<path data-level="1" data-name="Maple Town" d="M0,579L0,707L33,707L33,661L71,661L71,579L0,579Z"/>
+<path data-level="1" data-name="Eagles&apos; Peak" d="M0,707L0,886L83,886L83,787L107,787L107,730L33,730L33,707L0,707Z"/>
+<path data-level="1" data-name="Haystack" d="M0,886L83,886L83,940L155,940L155,999L0,999L0,886Z"/>
+<path data-level="2" data-name="Echo Town" d="M83,849L83,940L213,940L213,838L182,838L182,849L83,849Z"/>
+<path data-level="1" data-name="Frostleaf Market" d="M155,940L242,940L242,961L296,961L296,999L155,999L155,940"/>
+<path data-level="1" data-name="Dry Well" d="M213,940L242,940L242,961L296,961L296,928L320,928L320,883L303,883L303,859L244,859L244,838L213,838L213,940Z"/>
+<path data-level="1" data-name="Coal Pit" d="M296,999L296,928L320,928L320,901L389,901L389,927L412,927L412,999L296,999Z"/>
+<path data-level="1" data-name="Narroway" d="M412,927L506,927L506,949L535,949L535,999L412,999L412,927Z"/>
+<path data-level="1" data-name="Snail Shell" d="M535,999L654,999L654,925L506,925L506,949L535,949L535,999Z"/>
+<path data-level="1" data-name="Wildberry Thicket" d="M654,999L778,999L778,941L763,941L763,920L670,920L670,925L654,925L654,999Z"/>
+<path data-level="2" data-name="Stagcall Vale" d="M800,833L800,860L779,860L779,883L735,883L735,920L763,920L763,941L801,941L801,917L905,917L905,852L875,852L875,833L800,833Z"/>
+<path data-level="1" data-name="Lamp Pavilion" d="M778,999L921,999L921,977L905,977L905,917L801,917L801,941L778,941L778,999Z"/>
+<path data-level="1" data-name="Howling Vale" d="M999,872L999,999L921,999L921,977L905,977L905,872L999,872Z"/>
+<path data-level="1" data-name="Pinecone Market" d="M999,872L999,784L924,784L924,773L893,773L893,811L875,811L875,852L905,852L905,872L999,872Z"/>
+<path data-level="1" data-name="Redbrick House" d="M999,649L970,649L970,670L912,670L912,737L893,737L893,773L924,773L924,784L999,784L999,649Z"/>
+<path data-level="1" data-name="Mossy Crag" d="M999,531L921,531L921,559L881,559L881,670L970,670L970,649L999,649L999,531Z"/>
+<path data-level="1" data-name="Springhead" d="M895,401L895,505L921,505L921,531L999,531L999,414L941,414L941,401L895,401Z"/>
+<path data-level="1" data-name="Pinewood Grove" d="M999,262L976,262L976,290L916,290L916,369L941,369L941,414L999,414L999,262Z"/>
+<path data-level="1" data-name="Stag Path" d="M919,130L919,193L887,193L887,239L931,239L931,290L976,290L976,262L999,262L999,130L919,130Z"/>
+<path data-level="1" data-name="Stonebrook Town" d="M954,0L954,35L923,35L923,67L903,67L903,130L999,130L999,0L954,0Z"/>
+<path data-level="1" data-name="Wheats Heaf" d="M815,0L815,46L844,46L844,100L903,100L903,67L923,67L923,35L954,35L954,0L815,0Z"/>
+<path data-level="1" data-name="Bluestone Slope" d="M701,0L701,148L738,148L738,80L815,80L815,0L701,0Z"/>
+<path data-level="1" data-name="Raven&apos;s Roost" d="M550,0L550,102L649,102L649,148L701,148L701,0L550,0Z"/>
+<path data-level="1" data-name="Plaster Wall" d="M453,0L453,27L420,27L420,139L435,139L435,146L527,146L527,113L550,113L550,0L453,0Z"/>
+<path data-level="1" data-name="Broken Bridgehead" d="M236,109L236,211L345,211L345,226L372,226L372,109L236,109Z"/>
+<path data-level="1" data-name="Fisher&apos;s Bay" d="M186,233L186,309L288,309L288,282L345,282L345,211L236,211L236,233L186,233Z"/>
+<path data-level="2" data-name="Goldgrain Town" d="M114,304L114,324L86,324L86,368L117,368L117,384L140,384L140,409L183,409L183,372L201,372L201,354L238,354L238,309L186,309L186,304L114,304Z"/>
+<path data-level="1" data-name="Crow&apos;s Beak" d="M55,368L117,368L117,384L140,384L140,409L165,409L165,455L55,455L55,368Z"/>
+<path data-level="1" data-name="Graywolf Vale" d="M71,579L71,661L131,661L131,642L172,642L172,579L71,579Z"/>
+<path data-level="2" data-name="Sailshadow Harbor" d="M33,661L33,730L107,730L107,716L182,716L182,705L194,705L194,664L172,664L172,642L131,642L131,661L33,661Z"/>
+<path data-level="1" data-name="Old Mill" d="M83,849L182,849L182,716L107,716L107,787L83,787L83,849Z"/>
+<path data-level="2" data-name="Stardust Road" d="M182,838L244,838L244,859L303,859L303,803L284,803L284,751L254,751L254,733L182,733L182,838Z"/>
+<path data-level="2" data-name="Irongate Town" d="M303,883L303,832L335,832L335,803L419,803L419,862L436,862L436,907L412,907L412,927L389,927L389,901L320,901L320,883L303,883Z"/>
+<path data-level="1" data-name="Dripping Cavern" d="M506,927L506,867L547,867L547,823L523,823L523,803L419,803L419,862L436,862L436,907L412,907L412,927L506,927Z"/>
+<path data-level="1" data-name="Scavenger" d="M670,925L670,857L638,857L638,832L581,832L581,847L547,847L547,867L506,867L506,925L670,925Z"/>
+<path data-level="2" data-name="Beacon Point" d="M800,809L670,809L670,832L638,832L638,857L670,857L670,920L735,920L735,883L779,883L779,860L800,860L800,809Z"/>
+<path data-level="2" data-name="Rose Garden" d="M800,809L800,727L699,727L699,776L670,776L670,809L800,809Z"/>
+<path data-level="1" data-name="Mistveil Village" d="M875,833L800,833L800,737L893,737L893,811L875,811L875,833Z"/>
+<path data-level="2" data-name="Greatwood Town" d="M912,670L881,670L881,660L800,660L800,737L912,737L912,670Z"/>
+<path data-level="2" data-name="Windwhisper Market" d="M822,322L822,360L805,360L805,406L868,406L868,421L895,421L895,401L941,401L941,369L916,369L916,304L872,304L872,322L822,322Z"/>
+<path data-level="1" data-name="Birchwood Grove" d="M775,220L775,292L804,292L804,322L872,322L872,304L916,304L916,290L931,290L931,239L866,239L866,220L775,220Z"/>
+<path data-level="2" data-name="Anvil Town" d="M844,100L844,144L800,144L800,220L866,220L866,239L887,239L887,193L919,193L919,130L903,130L903,100L844,100Z"/>
+<path data-level="2" data-name="Sailport" d="M718,148L718,187L800,187L800,144L844,144L844,46L815,46L815,80L738,80L738,148L718,148Z"/>
+<path data-level="2" data-name="Stonechant Market" d="M550,102L550,113L527,113L527,186L591,186L591,200L622,200L622,186L672,186L672,148L649,148L649,102L550,102Z"/>
+<path data-level="2" data-name="Amber Road" d="M372,139L372,226L345,226L345,276L474,276L474,205L435,205L435,139L372,139Z"/>
+<path data-level="3" data-name="Falcon&apos;s Keep" d="M468,276L468,319L433,319L433,355L378,355L378,325L345,325L345,276L468,276Z"/>
+<path data-level="3" data-name="Deepmere Town" d="M238,309L238,375L378,375L378,325L345,325L345,282L288,282L288,309L238,309Z"/>
+<path data-level="3" data-name="Gale Heights" d="M165,409L165,455L209,455L209,470L233,470L233,455L291,455L291,375L238,375L238,354L201,354L201,372L183,372L183,409L165,409Z"/>
+<path data-level="2" data-name="Lark Lane" d="M101,455L101,550L80,550L80,579L172,579L172,517L220,517L220,470L209,470L209,455L101,455Z"/>
+<path data-level="3" data-name="Stormgate" d="M266,517L266,564L247,564L247,619L235,619L235,664L172,664L172,517L266,517Z"/>
+<path data-level="2" data-name="Rose Court" d="M318,675L318,622L293,622L293,599L247,599L247,619L235,619L235,664L194,664L194,705L182,705L182,733L254,733L254,700L279,700L279,675L318,675Z"/>
+<path data-level="3" data-name="Cloudtop Highlands" d="M358,803L358,724L338,724L338,675L279,675L279,700L254,700L254,751L284,751L284,803L303,803L303,832L335,832L335,803L358,803Z"/>
+<path data-level="3" data-name="Cliffside Citadel" d="M433,803L433,693L401,693L401,699L338,699L338,724L358,724L358,803L433,803Z"/>
+<path data-level="3" data-name="Stillwater River" d="M595,832L595,788L575,788L575,755L526,755L526,743L433,743L433,803L523,803L523,823L547,823L547,847L581,847L581,832L595,832Z"/>
+<path data-level="2" data-name="Blackwater Ferry" d="M670,832L670,776L699,776L699,727L601,727L601,755L575,755L575,788L595,788L595,832L670,832Z"/>
+<path data-level="3" data-name="Frostwolf Camp" d="M646,727L646,669L703,669L703,647L800,647L800,727L646,727Z"/>
+<path data-level="2" data-name="Nymph Falls" d="M779,559L779,647L800,647L800,660L881,660L881,559L779,559Z"/>
+<path data-level="3" data-name="Silverleaf Grove" d="M779,500L779,559L921,559L921,505L895,505L895,479L837,479L837,500L779,500Z"/>
+<path data-level="3" data-name="Holyspring City" d="M895,479L837,479L837,500L763,500L763,462L786,462L786,406L868,406L868,421L895,421L895,479Z"/>
+<path data-level="3" data-name="Ironwall City" d="M694,292L694,335L726,335L726,406L805,406L805,360L822,360L822,322L804,322L804,292L694,292Z"/>
+<path data-level="2" data-name="Twinspire Town" d="M672,148L672,186L667,186L667,263L694,263L694,292L775,292L775,220L800,220L800,187L718,187L718,148L672,148Z"/>
+<path data-level="3" data-name="Drywell Tower" d="M564,186L564,230L537,230L537,280L559,280L559,305L575,305L575,320L617,320L617,263L667,263L667,186L622,186L622,200L591,200L591,186L564,186Z"/>
+<path data-level="2" data-name="Violet" d="M435,146L435,205L474,205L474,254L537,254L537,230L564,230L564,186L527,186L527,146L435,146Z"/>
+<path data-level="5" data-name="Temple of Order" d="M291,455L344,455L344,418L473,418L473,355L378,355L378,375L291,375L291,455Z"/>
+<path data-level="4" data-name="Phantom City" d="M220,470L220,517L266,517L266,538L329,538L329,523L379,523L379,475L344,475L344,455L233,455L233,470L220,470Z"/>
+<path data-level="4" data-name="Sandwind Keep" d="M379,523L379,572L368,572L368,586L346,586L346,622L293,622L293,599L247,599L247,564L266,564L266,538L329,538L329,523L379,523Z"/>
+<path data-level="5" data-name="Temple of Chaos" d="M459,615L459,675L433,675L433,693L401,693L401,699L338,699L338,675L318,675L318,622L346,622L346,586L368,586L368,572L402,572L402,615L459,615Z"/>
+<path data-level="4" data-name="Emerald City" d="M459,586L459,675L433,675L433,743L526,743L526,669L535,669L535,645L479,645L479,586L459,586Z"/>
+<path data-level="4" data-name="Sunspire City" d="M646,727L646,684L625,684L625,660L535,660L535,669L526,669L526,755L601,755L601,727L646,727Z"/>
+<path data-level="4" data-name="Mithril Hall" d="M779,570L678,570L678,628L625,628L625,684L646,684L646,669L703,669L703,647L779,647L779,570Z"/>
+<path data-level="5" data-name="Temple of War" d="M779,500L779,570L678,570L678,628L625,628L625,599L609,599L609,510L638,510L638,485L763,485L763,500L779,500Z"/>
+<path data-level="4" data-name="Everpeak" d="M638,386L638,485L763,485L763,462L786,462L786,406L726,406L726,386L638,386Z"/>
+<path data-level="5" data-name="Temple of Nature" d="M575,320L575,362L614,362L614,386L726,386L726,335L694,335L694,263L617,263L617,320L575,320"/>
+<path data-level="4" data-name="Dawnhold" d="M474,254L474,276L468,276L468,319L433,319L433,355L473,355L473,383L511,383L511,362L575,362L575,305L559,305L559,280L537,280L537,254L474,254Z"/>
+<path data-level="6" data-name="Sky Fortress" d="M447,552L523,552L523,586L459,586L459,615L402,615L402,572L379,572L379,475L344,475L344,418L473,418L473,447L447,447L447,552Z"/>
+<path data-level="6" data-name="Nightfall Fortress" d="M552,493L592,493L592,510L609,510L609,599L625,599L625,660L535,660L535,645L479,645L479,586L523,586L523,552L552,552L552,493Z"/>
+<path data-level="6" data-name="Lionheart Fortress" d="M473,383L473,447L552,447L552,493L592,493L592,510L638,510L638,386L614,386L614,362L511,362L511,383L473,383Z"/>
+<rect data-level="7" data-name="Royal City" x="447" y="447" width="105" height="105"/>
+</g>
+<g id="Cities">
+<circle cx="500" cy="53" r="5"/>
+<circle cx="654" cy="61" r="5"/>
+<circle cx="751" cy="35" r="5"/>
+<circle cx="954" cy="80" r="5"/>
+<circle cx="947" cy="216" r="5"/>
+<circle cx="303" cy="166" r="5"/>
+<circle cx="64" cy="179" r="5"/>
+<circle cx="114" cy="254" r="5"/>
+<circle cx="255" cy="261" r="5"/>
+<circle cx="850" cy="281" r="5"/>
+<circle cx="962" cy="342" r="5"/>
+<circle cx="34" cy="356" r="5"/>
+<circle cx="103" cy="423" r="5"/>
+<circle cx="950" cy="471" r="5"/>
+<circle cx="943" cy="600" r="5"/>
+<circle cx="40" cy="514" r="5"/>
+<circle cx="32" cy="630" r="5"/>
+<circle cx="119" cy="629" r="5"/>
+<circle cx="844" cy="791" r="5"/>
+<circle cx="954" cy="728" r="5"/>
+<circle cx="930" cy="833" r="5"/>
+<circle cx="598" cy="890" r="5"/>
+<circle cx="476" cy="863" r="5"/>
+<circle cx="131" cy="797" r="5"/>
+<circle cx="38" cy="807" r="5"/>
+<circle cx="246" cy="911" r="5"/>
+<circle cx="66" cy="960" r="5"/>
+<circle cx="211" cy="974" r="5"/>
+<circle cx="344" cy="959" r="5"/>
+<circle cx="457" cy="963" r="5"/>
+<circle cx="582" cy="960" r="5"/>
+<circle cx="713" cy="965" r="5"/>
+<circle cx="848" cy="968" r="5"/>
+<circle cx="953" cy="935" r="5"/>
+<circle cx="387" cy="71" r="5"/>
+<circle cx="862" cy="155" r="5"/>
+<circle cx="776" cy="112" r="5"/>
+<circle cx="597" cy="122" r="5"/>
+<circle cx="497" cy="182" r="5"/>
+<circle cx="195" cy="161" r="5"/>
+<circle cx="408" cy="219" r="5"/>
+<circle cx="730" cy="222" r="5"/>
+<circle cx="870" cy="364" r="5"/>
+<circle cx="153" cy="340" r="5"/>
+<circle cx="828" cy="617" r="5"/>
+<circle cx="139" cy="520" r="5"/>
+<circle cx="638" cy="778" r="5"/>
+<circle cx="744" cy="778" r="5"/>
+<circle cx="854" cy="703" r="5"/>
+<circle cx="830" cy="897" r="5"/>
+<circle cx="727" cy="865" r="5"/>
+<circle cx="369" cy="870" r="5"/>
+<circle cx="238" cy="693" r="5"/>
+<circle cx="237" cy="809" r="5"/>
+<circle cx="108" cy="702" r="5"/>
+<circle cx="127" cy="893" r="5"/>
+<circle cx="601" cy="243" r="5"/>
+<circle cx="757" cy="336" r="5"/>
+<circle cx="390" cy="308" r="5"/>
+<circle cx="294" cy="341" r="5"/>
+<circle cx="218" cy="416" r="5"/>
+<circle cx="832" cy="450" r="5"/>
+<circle cx="845" cy="531" r="5"/>
+<circle cx="205" cy="588" r="5"/>
+<circle cx="730" cy="697" r="5"/>
+<circle cx="522" cy="795" r="5"/>
+<circle cx="401" cy="764" r="5"/>
+<circle cx="310" cy="755" r="5"/>
+<circle cx="502" cy="317" r="5"/>
+<circle cx="703" cy="629" r="5"/>
+<circle cx="292" cy="496" r="5"/>
+<circle cx="305" cy="584" r="5"/>
+<circle cx="486" cy="703" r="5"/>
+<circle cx="579" cy="709" r="5"/>
+<circle cx="686" cy="546" r="5"/>
+<circle cx="382" cy="656" r="5"/>
+<circle cx="715" cy="433" r="5"/>
+<circle cx="652" cy="329" r="5"/>
+<circle cx="502" cy="317" r="5"/>
+<circle cx="380" cy="396" r="5"/>
+<circle cx="420" cy="514" r="5"/>
+<circle cx="558" cy="595" r="5"/>
+<circle cx="577" cy="429" r="5"/>
+<circle cx="499" cy="499" r="5"/>
+<circle cx="500" cy="53" r="5"/>
+<circle cx="264" cy="52" r="5"/>
+<circle cx="134" cy="58" r="5"/>
+<circle cx="38" cy="64" r="5"/>
+</g>
+<g id="labels"></g>
+</svg>
+</div>
+<div class="info" id="info" aria-live="polite"></div>
+<div class="legend" id="legend"></div>
+</div>
+</main>
+<aside class="side">
+<div class="sidehead"><h1 data-i18n="h1"></h1><select id="lang" class="lang" data-i18n-aria="lang.label"></select></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" aria-controls="p-groups" id="t-groups" data-i18n="tab.groups"></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p-values" id="t-values" data-i18n="tab.values"></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p-data" id="t-data" data-i18n="tab.data"></button>
+</div>
+<section class="panel" id="p-groups" role="tabpanel" aria-labelledby="t-groups">
+<div id="groupsView"></div>
+</section>
+<section class="panel" id="p-values" role="tabpanel" aria-labelledby="t-values" hidden>
+<p class="hint" id="valuesHint"></p>
+<div id="valuesView"></div>
+</section>
+<section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+<h3 data-i18n="data.save.h"></h3>
+<p class="hint" id="storeNote"></p>
+<div class="btnrow">
+<button class="btn primary" id="exp" data-i18n="data.export"></button>
+<button class="btn" id="copy" data-i18n="data.copy"></button>
+<button class="btn" id="share" data-i18n="data.share"></button>
+</div>
+<h3 data-i18n="data.load.h"></h3>
+<p class="hint" data-i18n="data.load.hint"></p>
+<div class="btnrow">
+<button class="btn" id="impBtn" data-i18n="data.import"></button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<details>
+<summary class="hint" style="cursor:pointer" data-i18n="data.paste.sum"></summary>
+<textarea id="paste" rows="6" spellcheck="false" style="margin-top:8px"></textarea>
+<button class="btn" id="pasteBtn" data-i18n="data.paste.btn"></button>
+</details>
+<h3 data-i18n="data.tables.h"></h3>
+<div class="btnrow">
+<button class="btn" id="csvG" data-i18n="data.csvG"></button>
+<button class="btn" id="csvA" data-i18n="data.csvA"></button>
+</div>
+<h3 data-i18n="data.reset.h"></h3>
+<div class="btnrow">
+<button class="btn" id="clearAssign" data-i18n="data.clear"></button>
+<button class="btn danger" id="resetAll" data-i18n="data.resetAll"></button>
+</div>
+</section>
+<footer class="sidefoot">© 2026 Flomix · <span data-i18n="legal"></span></footer>
+</aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.min.js?v=6f3a2738aa"></script>
+</body>
+</html>
