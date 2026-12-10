@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAP-Karte – Gebietszuteilung</title>
-<link rel="stylesheet" href="app.min.css?v=2f82e88caf">
+<link rel="stylesheet" href="app.min.css?v=d446db6344">
 </head>
 <body>
 <div class="app">
@@ -17,10 +17,12 @@
 <div class="stage-inner">
 <div class="toolbar">
 <div class="brush" id="brush"></div>
-<label class="toggle"><input type="checkbox" id="origColors"> <span data-i18n="toggle.colors"></span></label>
+<label class="toggle" data-i18n-title="toggle.reach.t"><input type="checkbox" id="showReach"> <span data-i18n="toggle.reach"></span></label>
+<label class="toggle" data-i18n-title="toggle.borders.t"><input type="checkbox" id="showBorders"> <span data-i18n="toggle.borders"></span></label>
+<label class="toggle" data-i18n-title="toggle.colors.t"><input type="checkbox" id="origColors"> <span data-i18n="toggle.colors"></span></label>
 <button class="btn" id="undo" disabled data-i18n="undo" data-i18n-title="undo.title"></button>
 </div>
-<div class="mapbox">
+<div class="mapbox"><div class="mapwrap">
 <svg id="map" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="map.label">
 <defs>
 <symbol id="i-plus" viewBox="0 0 16 16">
@@ -217,13 +219,37 @@
 </g>
 <g id="labels"></g>
 </svg>
-</div>
+<!-- Hover-Hervorhebung auf eigener Ebene: Zeigen auf ein Gebiet zeichnet die Karte selbst nicht neu -->
+<svg id="hoverLayer" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path id="hoverShape"/></svg>
+</div></div>
 <div class="info" id="info" aria-live="polite"></div>
 <div class="legend" id="legend"></div>
 </div>
 </main>
 <aside class="side">
 <div class="sidehead"><h1 data-i18n="h1"></h1><select id="lang" class="lang" data-i18n-aria="lang.label"></select></div>
+<div class="mapbar">
+<select id="mapSel" class="mapsel" data-i18n-aria="maps.label"></select>
+<button class="btn primary" id="mapSave" data-i18n="maps.save" data-i18n-title="maps.save.t" disabled></button>
+<button class="btn" id="mapDiscard" data-i18n="maps.discard" disabled></button>
+<details class="menu" id="mapMenu">
+<summary class="btn" data-i18n-aria="maps.menu" data-i18n-title="maps.menu">⋯</summary>
+<div class="menu-list">
+<button type="button" data-map="new" data-i18n="maps.new"></button>
+<button type="button" data-map="dup" data-i18n="maps.dup"></button>
+<button type="button" data-map="saveas" data-i18n="maps.saveas"></button>
+<button type="button" data-map="rename" data-i18n="maps.rename"></button>
+<button type="button" data-map="del" class="danger" data-i18n="maps.del"></button>
+</div>
+</details>
+</div>
+<p class="mapstate" id="mapState"></p>
+<form class="mapform" id="mapForm" hidden>
+<h3 id="mapFormH"></h3>
+<label for="mfServer" data-i18n="mapf.server"></label><input id="mfServer" maxlength="12" autocomplete="off" spellcheck="false">
+<label for="mfName" class="mf-name" data-i18n="mapf.name"></label><input id="mfName" class="mf-name" maxlength="40" autocomplete="off" spellcheck="false">
+<div class="btnrow"><button type="button" class="btn" id="mfCancel" data-i18n="mapf.cancel"></button><button type="submit" class="btn primary" data-i18n="mapf.ok"></button></div>
+</form>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" aria-controls="p-groups" id="t-groups" data-i18n="tab.groups"></button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p-values" id="t-values" data-i18n="tab.values"></button>
@@ -270,6 +296,6 @@
 </aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.min.js?v=619c58fe89"></script>
+<script src="app.min.js?v=e171b2bf68"></script>
 </body>
 </html>
