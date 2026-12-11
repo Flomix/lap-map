@@ -9,17 +9,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAP-Karte – Gebietszuteilung</title>
-<link rel="stylesheet" href="app.min.css?v=d446db6344">
+<link rel="stylesheet" href="app.min.css?v=fbf58e935e">
 </head>
 <body>
 <div class="app">
+<header class="head">
+<div class="sidehead"><h1 data-i18n="h1"></h1><select id="lang" class="lang" data-i18n-aria="lang.label"></select></div>
+<div class="mapbar">
+<select id="mapSel" class="mapsel" data-i18n-aria="maps.label"></select>
+<button class="btn primary" id="mapSave" data-i18n="maps.save" data-i18n-title="maps.save.t" disabled></button>
+<button class="btn" id="mapDiscard" data-i18n="maps.discard" disabled></button>
+<details class="menu" id="mapMenu">
+<summary class="btn" data-i18n-aria="maps.menu" data-i18n-title="maps.menu">⋯</summary>
+<div class="menu-list">
+<button type="button" data-map="new" data-i18n="maps.new"></button>
+<button type="button" data-map="dup" data-i18n="maps.dup"></button>
+<button type="button" data-map="saveas" data-i18n="maps.saveas"></button>
+<button type="button" data-map="rename" data-i18n="maps.rename"></button>
+<button type="button" data-map="del" class="danger" data-i18n="maps.del"></button>
+</div>
+</details>
+</div>
+<p class="mapstate" id="mapState"></p>
+<form class="mapform" id="mapForm" hidden>
+<h3 id="mapFormH"></h3>
+<label for="mfServer" data-i18n="mapf.server"></label><input id="mfServer" maxlength="12" autocomplete="off" spellcheck="false">
+<label for="mfName" class="mf-name" data-i18n="mapf.name"></label><input id="mfName" class="mf-name" maxlength="40" autocomplete="off" spellcheck="false">
+<div class="btnrow"><button type="button" class="btn" id="mfCancel" data-i18n="mapf.cancel"></button><button type="submit" class="btn primary" data-i18n="mapf.ok"></button></div>
+</form>
+</header>
 <main class="stage">
 <div class="stage-inner">
 <div class="toolbar">
 <div class="brush" id="brush"></div>
+<div class="opts" id="opts">
+<button class="btn optbtn" id="optBtn" type="button" aria-expanded="false" aria-controls="optList" data-i18n="opts"></button>
+<div class="optlist" id="optList">
 <label class="toggle" data-i18n-title="toggle.reach.t"><input type="checkbox" id="showReach"> <span data-i18n="toggle.reach"></span></label>
 <label class="toggle" data-i18n-title="toggle.borders.t"><input type="checkbox" id="showBorders"> <span data-i18n="toggle.borders"></span></label>
 <label class="toggle" data-i18n-title="toggle.colors.t"><input type="checkbox" id="origColors"> <span data-i18n="toggle.colors"></span></label>
+</div>
+</div>
 <button class="btn" id="undo" disabled data-i18n="undo" data-i18n-title="undo.title"></button>
 </div>
 <div class="mapbox"><div class="mapwrap">
@@ -227,29 +257,6 @@
 </div>
 </main>
 <aside class="side">
-<div class="sidehead"><h1 data-i18n="h1"></h1><select id="lang" class="lang" data-i18n-aria="lang.label"></select></div>
-<div class="mapbar">
-<select id="mapSel" class="mapsel" data-i18n-aria="maps.label"></select>
-<button class="btn primary" id="mapSave" data-i18n="maps.save" data-i18n-title="maps.save.t" disabled></button>
-<button class="btn" id="mapDiscard" data-i18n="maps.discard" disabled></button>
-<details class="menu" id="mapMenu">
-<summary class="btn" data-i18n-aria="maps.menu" data-i18n-title="maps.menu">⋯</summary>
-<div class="menu-list">
-<button type="button" data-map="new" data-i18n="maps.new"></button>
-<button type="button" data-map="dup" data-i18n="maps.dup"></button>
-<button type="button" data-map="saveas" data-i18n="maps.saveas"></button>
-<button type="button" data-map="rename" data-i18n="maps.rename"></button>
-<button type="button" data-map="del" class="danger" data-i18n="maps.del"></button>
-</div>
-</details>
-</div>
-<p class="mapstate" id="mapState"></p>
-<form class="mapform" id="mapForm" hidden>
-<h3 id="mapFormH"></h3>
-<label for="mfServer" data-i18n="mapf.server"></label><input id="mfServer" maxlength="12" autocomplete="off" spellcheck="false">
-<label for="mfName" class="mf-name" data-i18n="mapf.name"></label><input id="mfName" class="mf-name" maxlength="40" autocomplete="off" spellcheck="false">
-<div class="btnrow"><button type="button" class="btn" id="mfCancel" data-i18n="mapf.cancel"></button><button type="submit" class="btn primary" data-i18n="mapf.ok"></button></div>
-</form>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" aria-selected="true" aria-controls="p-groups" id="t-groups" data-i18n="tab.groups"></button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p-values" id="t-values" data-i18n="tab.values"></button>
@@ -296,6 +303,6 @@
 </aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.min.js?v=e171b2bf68"></script>
+<script src="app.min.js?v=9ea6b2a1cb"></script>
 </body>
 </html>
